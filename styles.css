@@ -307,6 +307,15 @@ a  { text-decoration: none; color: inherit; }
 
 .card-img { position: relative; z-index: 1; }
 
+/* Foto inexistente o que falló: logo semitransparente sobre verde suave */
+.card-img-wrapper.img-missing .card-img { display: none; }
+
+.card-img-wrapper.img-missing::after {
+  content: '';
+  background: url('branding/logoportal.webp') center / auto 62% no-repeat;
+  opacity: .35;
+}
+
 /* Cuerpo de la tarjeta */
 .card-body {
   padding: .85rem 1rem;
@@ -325,8 +334,8 @@ a  { text-decoration: none; color: inherit; }
   /* Truncar si es muy largo */
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
 }
 
@@ -337,8 +346,8 @@ a  { text-decoration: none; color: inherit; }
   flex: 1;
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
   -webkit-box-orient: vertical;
   margin-bottom: .55rem;
 }
@@ -367,6 +376,16 @@ a  { text-decoration: none; color: inherit; }
   border-radius: 999px;
   letter-spacing: .3px;
 }
+
+/* Precio con opciones (p. ej. ceviche): texto largo, una línea por opción */
+.card-price--variant {
+  font-size: .76rem;
+  padding: .25rem .65rem;
+  border-radius: 12px;
+  letter-spacing: 0;
+}
+
+.card-price--variant + .card-price--variant { margin-top: .35rem; }
 
 /* ── 6. FOOTER ────────────────────────────────────────────── */
 
