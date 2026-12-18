@@ -379,7 +379,7 @@ const CARD_TRANSLATIONS_EN = {
   },
   'Agua 300ml': { title: 'Water 300ml' },
   'Agua 2L': { title: 'Water 2L' },
-  'Té Frío': { title: 'Iced Tea' },
+  'Té Frío (Frambuesa/Limón/Durazno)': { title: 'Iced Tea (Raspberry/Lemon/Peach)' },
   // BEBIDAS CALIENTES
   'Café': {
     title: 'Coffee',
@@ -398,7 +398,7 @@ const CARD_TRANSLATIONS_EN = {
   'Cuba Libre': { title: 'Cuba Libre' },
   'Tequila Sunrise': { title: 'Tequila Sunrise' },
   'A dormir Juntitos': { title: 'Goodnight Together' },
-  'Cafe Irlande': { title: 'Irish Coffee' },
+  'Cafe Irlandes': { title: 'Irish Coffee' },
   'Margarita': { title: 'Margarita' },
   'Pina Colada': { title: 'Piña Colada' },
   'Daiquiri': { title: 'Daiquiri' },
@@ -412,7 +412,7 @@ const CARD_TRANSLATIONS_EN = {
   'Skydriver': { title: 'Skydriver' },
   'Molotov': { title: 'Molotov' },
   // BEBIDAS FRÍAS (marcas internacionales)
-  'Gatorade': { title: 'Gatorade' },
+  'Gatorade (Uva/Naranja/FruitPunch)': { title: 'Gatorade (Grape/Orange/Fruit Punch)' },
   'Coca-Cola': { title: 'Coca-Cola' },
   'Coca-Cola Zero': { title: 'Coca-Cola Zero' }
 };
@@ -433,6 +433,9 @@ function initCardTranslations() {
           descEl.dataset.es = descEl.textContent.trim();
           descEl.dataset.en = enData.desc;
         }
+      }
+      if (!enData || (descEl && !enData.desc)) {
+        console.warn(`[i18n] Falta traducción EN para la tarjeta: "${esKey}"`);
       }
     }
 
