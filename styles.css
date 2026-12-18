@@ -307,6 +307,15 @@ a  { text-decoration: none; color: inherit; }
 
 .card-img { position: relative; z-index: 1; }
 
+/* Foto inexistente o que falló: logo semitransparente sobre verde suave */
+.card-img-wrapper.img-missing .card-img { display: none; }
+
+.card-img-wrapper.img-missing::after {
+  content: '';
+  background: url('branding/logoportal.webp') center / auto 62% no-repeat;
+  opacity: .35;
+}
+
 /* Cuerpo de la tarjeta */
 .card-body {
   padding: .85rem 1rem;

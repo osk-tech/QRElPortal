@@ -16,6 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+/* ── Tarjetas: placeholder si la foto no carga ──────────── */
+function markImageMissing(img) {
+  const wrapper = img.closest('.card-img-wrapper');
+  if (wrapper) wrapper.classList.add('img-missing');
+}
+
+document.querySelectorAll('.card-img').forEach(img => {
+  img.addEventListener('error', () => markImageMissing(img));
+
+  // Cubre las que fallaron antes de que corriera este script
+  if (img.complete && img.naturalWidth === 0) markImageMissing(img);
+});
+
 /* ── Selección de elementos ─────────────────────────────── */
 const stickyNav = document.getElementById('stickyNav');
 const navToggle = document.getElementById('navToggle');
