@@ -201,6 +201,7 @@ const UI_TRANSLATIONS = {
       'happy-hour': 'Happy Hour'
     },
     notes: {
+      desayunos: 'All include tea, coffee or juice.',
       burger: 'All burgers include a soft drink.',
       'happy-hour': 'Available from 7:00 PM.'
     }
@@ -235,6 +236,7 @@ const UI_TRANSLATIONS = {
       'happy-hour': 'Happy Hour'
     },
     notes: {
+      desayunos: 'Todos incluyen té, café o jugo.',
       burger: 'Todas las hamburguesas incluyen gaseosa.',
       'happy-hour': 'Disponible a partir de las 7:00 PM.'
     }
@@ -245,15 +247,15 @@ const CARD_TRANSLATIONS_EN = {
   // DESAYUNO / CENA
   '10.-Huevos al gusto': {
     title: '10.- Eggs Your Way',
-    desc: 'Scrambled with tomato and onion, fried, or medium — served with beans and bread.'
+    desc: 'Scrambled with tomato and onion, fried, or medium — served with beans, cheese and bread.'
   },
   '11.- Omelette': {
     title: '11.- Omelette',
-    desc: 'Omelette with fresh local ingredients, beans and toast.'
+    desc: 'Omelette served with beans, toast and fruit.'
   },
   '12.- Panqueques con frutas': {
     title: '12.- Pancakes with Fruit',
-    desc: 'Fluffy pancakes served with fresh local fruit and honey.'
+    desc: 'Fluffy pancakes with seasonal fruit and honey or maple syrup.'
   },
   '13.- Cereal': {
     title: '13.- Cereal',
@@ -282,13 +284,17 @@ const CARD_TRANSLATIONS_EN = {
   },
   '4.- Pasta Bolognesa': {
     title: '4.- Bolognese Pasta',
-    desc: 'Pasta with meat bolognese sauce, tomato and fresh herbs.'
+    desc: 'Pasta with bolognese meat sauce and cheese.'
   },
   '5.- Carne a la plancha': {
     title: '5.- Grilled Meat',
-    desc: 'Grilled meat served with mashed potatoes, pasta or salad.'
+    desc: 'Grilled meat served with pasta and salad.'
   },
   // PLATOS VEGETARIANOS
+  '6.- Torta Española Vegetariana': {
+    title: '6.- Vegetarian Spanish Omelette',
+    desc: 'Spanish potato omelette served with rice and fresh salad.'
+  },
   '7.-Fritata': {
     title: '7.- Frittata',
     desc: 'Pasta and egg frittata with cheese, omelette-style, served with fresh salad.'
@@ -308,20 +314,14 @@ const CARD_TRANSLATIONS_EN = {
   // MARISCOS
   'Ceviche de Camarón / Mixto': {
     title: 'Shrimp Ceviche / Mixed',
-    desc: 'Choose shrimp or mixed ceviche, available in medium and large sizes.'
+    desc: 'Choose shrimp or mixed ceviche, available in medium and large sizes.',
+    prices: ['Mixed: Q75 medium / Q100 large', 'Shrimp: Q85 medium / Q100 large']
   },
   'Filete de Pescado': {
     title: 'Fish Fillet',
     desc: 'Fresh fish fillet, breaded or garlic-style, with white rice and fresh salad.'
   },
-  'Camarones': {
-    title: 'Shrimp',
-    desc: 'Breaded or garlic-style.'
-  },
-  'Camarones al Ajillo': {
-    title: 'Garlic Shrimp',
-    desc: 'Garlic shrimp sautéed in butter, garlic and fresh herbs, served with rice and fresh salad.'
-  },
+  'Camarones (empanizados o al ajillo)': { title: 'Shrimp (breaded or garlic-style)' },
   // HAMBURGUESAS
   'Combo 1 – Texas Burger': {
     title: 'Combo 1 – Texas Burger',
@@ -348,6 +348,10 @@ const CARD_TRANSLATIONS_EN = {
     title: 'Pizza del Portal',
     desc: 'Artisan pizza with fresh local ingredients. By the slice (Q15) or whole.'
   },
+  'Combo de Pizza': {
+    title: 'Pizza Combo',
+    desc: '3 slices of house pizza + soft drink.'
+  },
   'Nachos Veggie': {
     title: 'Veggie Nachos',
     desc: 'Nachos with cheese, beans, guacamole, pico de gallo and jalapeños.'
@@ -368,30 +372,28 @@ const CARD_TRANSLATIONS_EN = {
     title: 'Veggie Sandwich',
     desc: 'Veggie sandwich with cheese, lettuce, tomato and homemade mayo.'
   },
-  'Sandwich de Atún': {
-    title: 'Tuna Sandwich',
-    desc: 'Tuna sandwich with lettuce, tomato and homemade mayo.'
-  },
   // BEBIDAS FRÍAS
   'Limonada con Agua': {
     title: 'Lemonade',
     desc: 'Fresh natural lemonade, refreshing and light.'
   },
-  'Agua 300ml': { title: 'Water 300ml' },
+  'Agua 0.5 L': { title: 'Water 0.5 L' },
   'Agua 2L': { title: 'Water 2L' },
   'Té Frío (Frambuesa/Limón/Durazno)': { title: 'Iced Tea (Raspberry/Lemon/Peach)' },
   // BEBIDAS CALIENTES
   'Café': {
     title: 'Coffee',
-    desc: 'Locally roasted highland coffee. Available americano or with milk.'
+    desc: 'Locally roasted highland coffee. Available americano or with milk.',
+    prices: ['Q12 +Q3 with milk']
   },
   'Té de Hierbas de la Selva': {
     title: 'Jungle Herbal Tea',
-    desc: 'Natural herbal tea, relaxing and aromatic. Available with milk +Q3.'
+    desc: 'Natural herbal tea, relaxing and aromatic. Available with milk +Q3.',
+    prices: ['Q12 +Q3 with milk']
   },
-  'Chocolate Caliente': {
+  'Chocolate con Leche': {
     title: 'Hot Chocolate',
-    desc: '100% organic local cocoa prepared with coconut milk, cinnamon and piloncillo.'
+    desc: 'Hot chocolate made with milk.'
   },
   // ALCOHOL
   'Mojito': { title: 'Mojito' },
@@ -414,7 +416,7 @@ const CARD_TRANSLATIONS_EN = {
   // BEBIDAS FRÍAS (marcas internacionales)
   'Gatorade (Uva/Naranja/FruitPunch)': { title: 'Gatorade (Grape/Orange/Fruit Punch)' },
   'Coca-Cola': { title: 'Coca-Cola' },
-  'Coca-Cola Zero': { title: 'Coca-Cola Zero' }
+  'Coca-Cola Light': { title: 'Coca-Cola Light' }
 };
 
 function initCardTranslations() {
@@ -432,6 +434,12 @@ function initCardTranslations() {
         if (descEl && enData.desc) {
           descEl.dataset.es = descEl.textContent.trim();
           descEl.dataset.en = enData.desc;
+        }
+        if (enData.prices) {
+          card.querySelectorAll('.card-price').forEach((priceEl, i) => {
+            priceEl.dataset.es = priceEl.textContent.trim();
+            priceEl.dataset.en = enData.prices[i] || priceEl.dataset.es;
+          });
         }
       }
       if (!enData || (descEl && !enData.desc)) {
@@ -492,6 +500,11 @@ function updateStaticUI() {
     if (noteEl && noteEl.dataset[currentLang]) {
       noteEl.textContent = noteEl.dataset[currentLang];
     }
+    card.querySelectorAll('.card-price').forEach(priceEl => {
+      if (priceEl.dataset[currentLang]) {
+        priceEl.textContent = priceEl.dataset[currentLang];
+      }
+    });
   });
 
   // Atributo lang del documento
